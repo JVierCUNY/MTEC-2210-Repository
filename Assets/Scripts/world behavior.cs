@@ -28,13 +28,13 @@ public class worldbehavior : MonoBehaviour
         
 
         timer += Time.deltaTime;
-        if (timer > 3f)
+        //if (timer > 3f)
         {
-            Vector2 pos;
-            pos.x = Random.Range(-9, 9);
-            pos.y = Random.Range(-4, 5);
-            Instantiate(coin, pos, Quaternion.identity);
-            timer = 0;
+            //Vector2 pos;
+            //pos.x = Random.Range(-9, 9);
+            //pos.y = Random.Range(-4, 5);
+            //Instantiate(coin, pos, Quaternion.identity);
+            //timer = 0;
         }
     }
     void OnCollisionEnter2D(Collision2D collision)

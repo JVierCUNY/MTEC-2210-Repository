@@ -7,9 +7,13 @@ public class wasd : MonoBehaviour
     public float speed = 8f;
     public float accel = 2f;
     public bool grounded = false;
+    public bool moving = false;
+    public bool jumping = false;
+    public bool falling = false;
     public Vector2 direction;
     public Rigidbody2D littleGuy;
     public float ascend = 360f;
+    public Animator myAnim;
 
     //we could declare keys as vars here
 
@@ -40,10 +44,16 @@ public class wasd : MonoBehaviour
         if (Keyboard.current.aKey.isPressed)
         {
             direction += Vector2.left * speed * Time.deltaTime;
+            moving = true;
         }
-        if (Keyboard.current.dKey.isPressed)
+        else if (Keyboard.current.dKey.isPressed)
         {
             direction += Vector2.right * speed * Time.deltaTime;
+            moving = true;
+        }
+        else
+        {
+            moving = false;
         }
 
         transform.Translate(direction);
@@ -66,13 +76,26 @@ public class wasd : MonoBehaviour
             //executes a jump
 
 		}
+
+        myAnim.SetBool("moving",moving);
+        myAnim.SetBool("jumping",jumping);
+        
     }
 void FixedUpdate()
 {
     if (Keyboard.current.spaceKey.isPressed && grounded)
     {
         littleGuy.AddForce(Vector2.up * ascend);
+
+        jumping = true;
     }
+    else if (littleGuy.linearVelocity.y < 0)
+    {
+        falling = true;
+        jumping = false;
+    }
+
+        myAnim.SetBool("falling",falling);
 }
 void OnCollisionStay2D(Collision2D collision)
 {
@@ -80,6 +103,7 @@ void OnCollisionStay2D(Collision2D collision)
     if (collision.gameObject.tag == "ground")
     {
         grounded = true;
+        falling = false;
     }
 }
 
@@ -94,5 +118,6 @@ private void OnCollisionExit2D(Collision2D collision)
 
 }
 
+//For paralax BG: Speed, accel, direction, playerspeed, and transform position of the background are all in update() moving alongside the player.
 
 

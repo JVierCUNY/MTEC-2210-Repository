@@ -2,16 +2,19 @@ using UnityEngine;
 
 public class ParallaxManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public Camera your_camera;
+    public float parallax_value;
+    Vector3 startposition;
+
     void Start()
     {
-        
+        startposition = transform.position;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        Vector3 relative_pos = your_camera.transform.position * parallax_value;
+        relative_pos.z = startposition.z;
+        transform.position = startposition + relative_pos;
     }
 }
-//For paralax BG: Speed, accel, direction, playerspeed, and transform position of the background are all in update() moving alongside the player.

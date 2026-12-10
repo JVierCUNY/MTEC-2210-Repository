@@ -79,6 +79,7 @@ public class wasd : MonoBehaviour
 
         myAnim.SetBool("moving",moving);
         myAnim.SetBool("jumping",jumping);
+        myAnim.SetBool("grounded",grounded);
         
     }
 void FixedUpdate()
@@ -89,6 +90,7 @@ void FixedUpdate()
 
         jumping = true;
     }
+    
     else if (littleGuy.linearVelocity.y < 0)
     {
         falling = true;
@@ -99,6 +101,7 @@ void FixedUpdate()
 }
 void OnCollisionStay2D(Collision2D collision)
 {
+    Debug.Log("Colliding with " + collision.gameObject.name + " with tag " + collision.gameObject.tag);
     //this runs any frame we stay in contact with an object
     if (collision.gameObject.tag == "ground")
     {
